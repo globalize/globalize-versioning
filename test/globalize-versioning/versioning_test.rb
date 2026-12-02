@@ -73,4 +73,18 @@ class VersioningTest < Minitest::Spec
       assert_equal 'title v1', post.title
     end
   end
+
+  it "Version#next and #previous skip versions recorded in another locale" do
+    post = Post.create!(:title => 'title v1')
+    translation = post.translation
+
+    with_locale(:de) { translation.update!(:title => 'title v2') }
+    translation.update!(:title => 'title v3')
+
+    first, recorded_in_de, last = translation.versions.order(:id).to_a
+    assert_equal %w[en de en], [first, recorded_in_de, last].map(&:locale)
+
+    assert_equal last, first.next
+    assert_equal first, last.previous
+  end
 end
