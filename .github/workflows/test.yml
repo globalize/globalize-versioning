@@ -26,6 +26,11 @@ jobs:
             gemfile: '4.2.11.3'
           - ruby: '2.7'
             gemfile: '4.2.11.3'
+        include:
+          - ruby: '3.4'
+            gemfile: '7.2'
+          - ruby: '3.4'
+            gemfile: '8.1'
       fail-fast: false
     runs-on: ubuntu-latest
     name: ${{ matrix.ruby }} rails-${{ matrix.gemfile }}
